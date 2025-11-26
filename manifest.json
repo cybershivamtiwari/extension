@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Salesforce Admin SuperTools",
+  "description": "An advanced Salesforce productivity extension with setup tools, metadata search, admin utilities, field API names, schema viewer, and more.",
+  "version": "3.0",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://*.lightning.force.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Salesforce SuperTools"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.lightning.force.com/*"],
+      "js": ["content.js", "metadata-search.js"],
+      "css": ["styles.css"]
+    }
+  ]
+}
